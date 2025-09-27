@@ -1,0 +1,103 @@
+# HAIR_PRO Database
+
+## Descrizione
+Questo progetto contiene lo script SQL completo per il database **HAIR_PRO**, progettato per gestire le prenotazioni, i clienti, i dipendenti, i servizi e i pagamenti di un salone di bellezza.  
+Il database è realizzato per Microsoft SQL Server ed è pensato per essere utilizzato come esercizio di progettazione e gestione di sistemi informativi con relazioni e vincoli tra più tabelle.
+
+## Description
+This project contains the complete SQL script for the **HAIR_PRO** database, designed to manage appointments, clients, employees, services, and payments for a beauty salon.  
+The database is built for Microsoft SQL Server and intended as an exercise for designing and managing information systems with relationships and constraints across multiple tables.
+
+---
+
+## Struttura del database
+Le principali tabelle del database sono:
+- `Clienti`: informazioni sui clienti (nome, cognome, email, dati anagrafici)
+- `Dipendenti`: informazioni sul personale
+- `Appuntamenti`: gestione degli appuntamenti associati a clienti e dipendenti
+- `Servizi`: elenco dei servizi offerti dal salone
+- `Appuntamenti_Servizi`: tabella di relazione tra appuntamenti e servizi erogati
+- `Pagamenti`: gestione dei pagamenti effettuati per ogni appuntamento
+- `Magazzino`, `Prodotti`, `Fornitori`: gestione delle scorte e dei fornitori
+- `Citta`, `Provincia`: dati geografici di riferimento
+
+## Database structure
+The main tables in the database include:
+- `Clienti (Clients)`: customer information (name, surname, email, personal data)
+- `Dipendenti (Employees)`: staff information
+- `Appuntamenti (Appointments)`: managing appointments linked to clients and employees
+- `Servizi (Services)`: list of salon services provided
+- `Appuntamenti_Servizi (Appointments_Services)`: many-to-many relation table for appointments and services
+- `Pagamenti (Payments)`: managing payments for each appointment
+- `Magazzino (Warehouse)`, `Prodotti (Products)`, `Fornitori (Suppliers)`: inventory and supplier management
+- `Citta (Cities)`, `Provincia (Provinces)`: geographical reference data
+
+---
+
+## Come importare
+1. Apri SQL Server Management Studio (SSMS) e connettiti al tuo server SQL.
+2. Crea un nuovo database vuoto (es. `HAIR_PRO`).
+3. Apri lo script SQL contenuto nel file `HAIR_PRO.sql` presente in questa repository.
+4. Esegui lo script sul database appena creato (tasto destro sul database → "Nuova Query" → incolla o apri il file `.sql` → "Esegui").
+5. Il database, le tabelle e i dati di esempio verranno creati.
+
+## How to import
+1. Open SQL Server Management Studio (SSMS) and connect to your SQL server.
+2. Create a new empty database (e.g. `HAIR_PRO`).
+3. Open the SQL script contained in `HAIR_PRO.sql` present in this repository.
+4. Execute the script on the new database (right-click database → "New Query" → paste or open the `.sql` file → "Execute").
+5. The database, tables and sample data will be created.
+
+---
+
+## Query di esempio
+
+-- Elenco clienti con il numero di appuntamenti prenotati
+SELECT c.ID_Cliente, c.Nome_Cliente, c.Cognome_Cliente, COUNT(a.ID_Appuntamento) AS NumeroAppuntamenti
+FROM dbo.Clienti c
+LEFT JOIN dbo.Appuntamenti a ON c.ID_Cliente = a.ID_Cliente
+GROUP BY c.ID_Cliente, c.Nome_Cliente, c.Cognome_Cliente
+ORDER BY NumeroAppuntamenti DESC;
+
+-- Appuntamenti e servizi erogati per cliente specifico
+SELECT a.ID_Appuntamento, a.Data_Ora, s.Servizio
+FROM dbo.Appuntamenti a
+JOIN dbo.Appuntamenti_Servizi ap ON a.ID_Appuntamento = ap.ID_Appuntamento
+JOIN dbo.Servizi s ON ap.ID_Servizio = s.ID_Servizio
+WHERE a.ID_Cliente = 1
+ORDER BY a.Data_Ora;
+
+text
+
+## Sample queries
+
+-- List customers with the number of appointments booked
+SELECT c.ID_Cliente, c.Nome_Cliente, c.Cognome_Cliente, COUNT(a.ID_Appuntamento) AS AppointmentsCount
+FROM dbo.Clienti c
+LEFT JOIN dbo.Appuntamenti a ON c.ID_Cliente = a.ID_Cliente
+GROUP BY c.ID_Cliente, c.Nome_Cliente, c.Cognome_Cliente
+ORDER BY AppointmentsCount DESC;
+
+-- Appointments and services for a specific client
+SELECT a.ID_Appuntamento, a.Data_Ora, s.Servizio
+FROM dbo.Appuntamenti a
+JOIN dbo.Appuntamenti_Servizi ap ON a.ID_Appuntamento = ap.ID_Appuntamento
+JOIN dbo.Servizi s ON ap.ID_Servizio = s.ID_Servizio
+WHERE a.ID_Cliente = 1
+ORDER BY a.Data_Ora;
+
+text
+
+---
+
+## Note
+- Il database contiene dati di esempio creati per test e dimostrazione.
+- Lo script include tutti i vincoli di integrità referenziale e ottimizzazioni di base.
+- Sentiti libero di segnalare suggerimenti o richieste di miglioramento!
+
+## Notes
+- The database contains sample data created for test and demonstration purposes.
+- The script includes all referential integrity constraints and basic optimizations.
+- Feel free to suggest improvements or submit feature requests!
+
+---
